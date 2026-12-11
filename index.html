@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5044b5">
+  <meta name="description" content="Build a welcoming neighborhood together in Welcome Block, a small game about making room for everyone.">
+  <title>Welcome Block — Make room for everyone</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/game.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Welcome Block home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span class="brand-name">welcome<span>block</span></span>
+    </a>
+    <div class="header-note"><span class="sparkle" aria-hidden="true">✳</span> A little game about belonging</div>
+  </header>
+
+  <main id="top" class="app-shell">
+    <section id="startScreen" class="start-screen" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> EVERYONE HAS A PLACE HERE</p>
+        <h1 id="heroTitle">Make room<br>for <span>everyone.</span></h1>
+        <p class="hero-lede">A new neighbor is moving in. Build shared places, make thoughtful invitations, and connect the block so everyone can feel welcome.</p>
+        <div class="hero-actions">
+          <button id="startGame" class="button button-primary button-large" type="button">Build our block <span aria-hidden="true">→</span></button>
+          <span class="time-note"><span aria-hidden="true">◷</span> 4 short rounds · no timer</span>
+        </div>
+        <div class="kindness-note"><span class="note-icon" aria-hidden="true">✦</span><span><strong>Small actions matter.</strong> Listening, inviting someone in, and speaking up can help a group feel like a community.</span></div>
+      </div>
+
+      <div class="hero-art" aria-label="Illustration of a connected, welcoming neighborhood">
+        <div class="art-sun"></div>
+        <div class="art-cloud cloud-a"></div><div class="art-cloud cloud-b"></div>
+        <div class="art-path path-one"></div><div class="art-path path-two"></div>
+        <div class="art-house house-one"><span class="roof"></span><span class="house-body"><i></i><i></i></span></div>
+        <div class="art-house house-two"><span class="roof"></span><span class="house-body"><i></i><i></i></span></div>
+        <div class="art-house house-three"><span class="roof"></span><span class="house-body"><i></i><i></i></span></div>
+        <div class="art-tree tree-one"><i></i><b></b></div><div class="art-tree tree-two"><i></i><b></b></div>
+        <div class="art-people"><span class="person person-a">A</span><span class="person person-b">J</span><span class="person person-c">M</span></div>
+        <div class="art-bubble">There's room<br>for you <span>♡</span></div>
+        <div class="art-ground"></div>
+      </div>
+
+      <div class="start-bottom">
+        <div class="how-card">
+          <div class="how-icon icon-listen" aria-hidden="true">♡</div>
+          <div><strong>Listen first</strong><span>Ask what would help.</span></div>
+        </div>
+        <div class="how-card">
+          <div class="how-icon icon-invite" aria-hidden="true">↗</div>
+          <div><strong>Invite someone in</strong><span>Make the welcome clear.</span></div>
+        </div>
+        <div class="how-card">
+          <div class="how-icon icon-together" aria-hidden="true">✳</div>
+          <div><strong>Build together</strong><span>Connect places and people.</span></div>
+        </div>
+      </div>
+
+      <details class="instructions start-instructions">
+        <summary>How to play</summary>
+        <ol>
+          <li>Meet a neighbor and choose how you will welcome them.</li>
+          <li>Choose a shared place or a step-free path, then select an empty tile to build.</li>
+          <li>Connect the neighbor's home to the Welcome Hub. Paths can bend, and completed paths help later rounds too.</li>
+          <li>Press <strong>Check welcome</strong> when the right place is beside their home and connected to the hub.</li>
+        </ol>
+        <p>There is no timer. Use <strong>Undo last build</strong> if you want to change a tile. Every response gives you a chance to practice care—some just make the welcome clearer.</p>
+      </details>
+    </section>
+
+    <section id="gameScreen" class="game-screen" aria-labelledby="gameTitle" hidden>
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEIGHBORHOOD IS TAKING SHAPE</p>
+          <h1 id="gameTitle">Welcome <span>Block</span></h1>
+        </div>
+        <button id="restartGame" class="button button-quiet" type="button" aria-label="Restart the game from the beginning">↻ <span>Start over</span></button>
+      </div>
+
+      <div class="score-strip" aria-label="Game progress">
+        <div class="score-item"><span class="score-icon icon-round" aria-hidden="true">✦</span><span class="score-label">ROUND</span><strong id="roundValue">1 / 4</strong></div>
+        <div class="score-item"><span class="score-icon icon-heart" aria-hidden="true">♡</span><span class="score-label">BELONGING</span><strong><span id="scoreValue">0</span><small> pts</small></strong></div>
+        <div class="score-item"><span class="score-icon icon-brick" aria-hidden="true">▦</span><span class="score-label">BUILD TILES</span><strong id="materialsValue">22</strong></div>
+        <div class="progress-track" aria-label="Rounds completed"><span id="progressBar"></span></div>
+      </div>
+
+      <div class="play-layout">
+        <aside class="mission-card panel" aria-labelledby="missionHeading">
+          <div class="panel-kicker"><span class="round-pill" id="roundPill">NEIGHBOR 1</span><span class="no-timer">No timer</span></div>
+          <div class="resident-heading">
+            <div id="residentAvatar" class="resident-avatar" aria-hidden="true">A</div>
+            <div><h2 id="missionHeading">Meet <span id="residentName">Asha</span></h2><p id="residentTagline">New to the block</p></div>
+          </div>
+          <div class="need-card">
+            <span class="need-icon" aria-hidden="true">☁</span>
+            <div><strong>What's going on</strong><p id="residentNeed"></p></div>
+          </div>
+          <p class="question-label">How will you make the welcome?</p>
+          <div id="choiceList" class="choice-list" role="group" aria-label="Choose a welcoming action"></div>
+          <div id="choiceFeedback" class="choice-feedback" aria-live="polite" hidden></div>
+          <button id="checkInclusion" class="button button-primary check-button" type="button">Check welcome <span aria-hidden="true">→</span></button>
+          <div id="roundSuccess" class="round-success" hidden>
+            <div class="success-mark" aria-hidden="true">✓</div>
+            <div><strong id="successTitle">A place is ready!</strong><p id="successText"></p></div>
+            <button id="continueRound" class="button button-success" type="button">Continue <span aria-hidden="true">→</span></button>
+          </div>
+          <div id="missionMessage" class="mission-message" role="status" aria-live="polite">Choose a response, then build a welcome on the map.</div>
+        </aside>
+
+        <section class="map-panel panel" aria-labelledby="mapHeading">
+          <div class="map-heading">
+            <div><p class="panel-kicker">THE NEIGHBORHOOD</p><h2 id="mapHeading">Connect the block</h2></div>
+            <span class="map-live"><i></i> <span id="connectedCount">0 connected</span></span>
+          </div>
+          <p id="mapInstructions" class="map-instructions">Pick a building or step-free path, then place it on an empty tile. Build a connected route to the Welcome Hub.</p>
+          <div class="map-frame">
+            <div id="gameBoard" class="game-board" role="group" aria-label="Neighborhood building map"></div>
+          </div>
+          <div class="map-legend" aria-label="Map legend">
+            <span><i class="legend-dot legend-home"></i> Neighbor's home</span>
+            <span><i class="legend-dot legend-path"></i> Step-free path</span>
+            <span><i class="legend-dot legend-space"></i> Shared place</span>
+            <span><i class="legend-dot legend-hub"></i> Welcome Hub</span>
+          </div>
+          <div id="gameMessage" class="game-message" role="status" aria-live="polite">The Welcome Hub is ready. Choose a building tool to begin.</div>
+        </section>
+
+        <aside class="builder-panel panel" aria-labelledby="builderHeading">
+          <div class="builder-head"><div><p class="panel-kicker">BUILD WITH CARE</p><h2 id="builderHeading">Choose a tile</h2></div><span class="tile-count"><b id="tileCount">0</b> placed</span></div>
+          <p class="builder-hint">Select a tile, then tap an empty square on the map.</p>
+          <div id="toolList" class="tool-list" role="group" aria-label="Choose a building tile"></div>
+          <div class="shortcuts"><span>Keyboard: <kbd>1</kbd>–<kbd>5</kbd> choose a tile</span><span>Press <kbd>Enter</kbd> to place on a focused square</span></div>
+          <button id="undoMove" class="button button-undo" type="button" disabled><span aria-hidden="true">↶</span> Undo last build</button>
+
+          <div class="neighbors-box">
+            <div class="neighbors-heading"><h3>Your neighbors</h3><span id="neighborsCount">0 / 4 included</span></div>
+            <div id="residentList" class="resident-list"></div>
+          </div>
+          <details class="instructions game-instructions">
+            <summary>How to play</summary>
+            <ol>
+              <li>Choose a kind response to this neighbor.</li>
+              <li>Place the shared space beside their home.</li>
+              <li>Join it to the Welcome Hub with connected step-free paths.</li>
+              <li>Check the welcome, then meet the next neighbor.</li>
+            </ol>
+            <p>There is no timer. You can undo your last tile. Connected routes and shared spaces stay on the map for later neighbors.</p>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <section id="finalScreen" class="final-screen" aria-labelledby="finalTitle" hidden>
+      <div class="final-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="final-card">
+        <div class="final-seal" aria-hidden="true">✦</div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> LOOK WHAT WE BUILT TOGETHER</p>
+        <h1 id="finalTitle">A block where<br><span>everyone belongs.</span></h1>
+        <p id="finalMessage" class="final-message"></p>
+        <div class="final-score"><span class="score-icon icon-heart" aria-hidden="true">♡</span><div><span>YOUR BELONGING SCORE</span><strong id="finalScore">0</strong></div><span class="score-out-of">/ 28</span></div>
+        <div id="finalNeighbors" class="final-neighbors"></div>
+        <div class="reflection-box"><span class="reflection-icon" aria-hidden="true">✧</span><div><strong>Take this welcome with you</strong><p>Notice who's on the edge of the group. Listen, invite them in, and speak up when someone is left out. Little actions can change how a whole group feels.</p></div></div>
+        <button id="playAgain" class="button button-primary button-large" type="button">Build another block <span aria-hidden="true">↻</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>Welcome Block</span><span>Everyone deserves a way in.</span></footer>
+</body>
+</html>
